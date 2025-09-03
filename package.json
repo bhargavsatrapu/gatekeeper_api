@@ -1,0 +1,50 @@
+{
+  "name": "production-rest-api",
+  "version": "1.0.0",
+  "description": "Production-grade REST API with JWT authentication, validation, and comprehensive testing",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "db:start": "json-server --watch db.json --port 3001",
+    "db:seed": "node scripts/seed-db.js",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix"
+  },
+  "keywords": [
+    "rest-api",
+    "jwt",
+    "express",
+    "nodejs",
+    "authentication",
+    "validation"
+  ],
+  "author": "Backend Engineer",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "bcryptjs": "^2.4.3",
+    "helmet": "^7.1.0",
+    "cors": "^2.8.5",
+    "express-rate-limit": "^7.1.5",
+    "express-validator": "^7.0.1",
+    "winston": "^3.11.0",
+    "morgan": "^1.10.0",
+    "dotenv": "^16.3.1",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2",
+    "jest": "^29.7.0",
+    "supertest": "^6.3.3",
+    "eslint": "^8.55.0",
+    "json-server": "^0.17.4"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

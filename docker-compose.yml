@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - JWT_SECRET=your-super-secret-jwt-key-change-in-production
+      - JWT_REFRESH_SECRET=your-super-secret-refresh-key-change-in-production
+      - LOG_LEVEL=info
+      - ALLOWED_ORIGINS=http://localhost:3000,http://localhost:3001
+    volumes:
+      - ./db.json:/app/db.json
+      - ./logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Optional: Add json-server for development
+  json-server:
+    image: node:18-alpine
+    ports:
+      - "3001:3001"
+    working_dir: /app
+    volumes:
+      - ./db.json:/app/db.json
+    command: >
+      sh -c "npm install -g json-server &&
+              json-server --watch db.json --port 3001 --host 0.0.0.0"
+    profiles:
+      - dev
+    restart: unless-stopped
+
+networks:
+  default:
+    name: production-rest-api
