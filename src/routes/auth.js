@@ -34,7 +34,6 @@ router.post('/register', validateUserRegistration, async (req, res, next) => {
   try {
     const { email, password, firstName, lastName, role } = req.body;
     const db = getDb();
-    // role = role
     // Check if user already exists
     const existingUser = await db.get('users').findOne({ email }).value();
     if (existingUser) {
@@ -52,7 +51,7 @@ router.post('/register', validateUserRegistration, async (req, res, next) => {
       password: hashedPassword,
       firstName,
       lastName,
-      role,
+      role: role || 'user',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString()
     };
